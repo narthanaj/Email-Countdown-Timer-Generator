@@ -1,0 +1,539 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Email Countdown Timer Generator</title>
+  <meta name="description" content="Generate animated GIF countdown timers for email marketing campaigns">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>⏰</text></svg>">
+  <style>
+    :root {
+      --bg-primary: #0f0f23;
+      --bg-secondary: #1a1a2e;
+      --bg-tertiary: #16213e;
+      --text-primary: #e0e0e0;
+      --text-secondary: #8892b0;
+      --accent: #e94560;
+      --accent-hover: #d63850;
+      --blue: #4dabf7;
+      --success: #44ff44;
+      --border-radius: 12px;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, sans-serif;
+      background: var(--bg-primary);
+      color: var(--text-primary);
+      line-height: 1.6;
+      min-height: 100vh;
+    }
+
+    .container {
+      max-width: 1000px;
+      margin: 0 auto;
+      padding: 40px 20px;
+    }
+
+    header {
+      text-align: center;
+      margin-bottom: 40px;
+    }
+
+    h1 {
+      font-size: 2.5rem;
+      color: var(--accent);
+      margin-bottom: 10px;
+    }
+
+    .subtitle {
+      color: var(--text-secondary);
+      font-size: 1.1rem;
+    }
+
+    .github-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      margin-top: 15px;
+      color: var(--text-secondary);
+      text-decoration: none;
+      transition: color 0.2s;
+    }
+
+    .github-link:hover {
+      color: var(--text-primary);
+    }
+
+    .card {
+      background: var(--bg-secondary);
+      border-radius: var(--border-radius);
+      padding: 30px;
+      margin-bottom: 30px;
+    }
+
+    .card-title {
+      color: var(--blue);
+      font-size: 1.3rem;
+      margin-bottom: 20px;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .demo-section {
+      text-align: center;
+      padding: 40px;
+    }
+
+    .demo-section img {
+      max-width: 100%;
+      height: auto;
+      border-radius: 8px;
+    }
+
+    .form-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: 20px;
+    }
+
+    .form-group {
+      margin-bottom: 20px;
+    }
+
+    label {
+      display: block;
+      margin-bottom: 8px;
+      color: var(--text-secondary);
+      font-weight: 500;
+    }
+
+    input, select {
+      width: 100%;
+      padding: 12px 16px;
+      border-radius: 8px;
+      border: 2px solid var(--bg-tertiary);
+      background: var(--bg-primary);
+      color: var(--text-primary);
+      font-size: 16px;
+      transition: border-color 0.2s;
+    }
+
+    input:focus, select:focus {
+      outline: none;
+      border-color: var(--accent);
+    }
+
+    button {
+      background: var(--accent);
+      color: white;
+      border: none;
+      padding: 14px 32px;
+      border-radius: 8px;
+      font-size: 16px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: background 0.2s, transform 0.1s;
+      width: 100%;
+    }
+
+    button:hover {
+      background: var(--accent-hover);
+    }
+
+    button:active {
+      transform: scale(0.98);
+    }
+
+    .result-section {
+      display: none;
+      margin-top: 30px;
+      padding-top: 30px;
+      border-top: 1px solid var(--bg-tertiary);
+    }
+
+    .result-section.active {
+      display: block;
+    }
+
+    .result-url {
+      background: var(--bg-primary);
+      padding: 15px;
+      border-radius: 8px;
+      word-break: break-all;
+      margin-bottom: 20px;
+    }
+
+    .result-url a {
+      color: var(--blue);
+      text-decoration: none;
+    }
+
+    .result-url a:hover {
+      text-decoration: underline;
+    }
+
+    .code-block {
+      background: var(--bg-tertiary);
+      border-radius: 8px;
+      padding: 15px 20px;
+      overflow-x: auto;
+      font-family: 'Monaco', 'Menlo', 'Courier New', monospace;
+      font-size: 14px;
+      margin: 15px 0;
+    }
+
+    .preview-container {
+      text-align: center;
+      margin: 20px 0;
+    }
+
+    .preview-container img {
+      max-width: 100%;
+      border-radius: 8px;
+    }
+
+    .theme-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+      gap: 15px;
+    }
+
+    .theme-card {
+      background: var(--bg-tertiary);
+      border-radius: 8px;
+      padding: 10px;
+      text-align: center;
+      cursor: pointer;
+      transition: transform 0.2s, box-shadow 0.2s;
+      border: 2px solid transparent;
+    }
+
+    .theme-card:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.3);
+    }
+
+    .theme-card.selected {
+      border-color: var(--accent);
+    }
+
+    .theme-card img {
+      width: 100%;
+      border-radius: 4px;
+      margin-bottom: 8px;
+    }
+
+    .theme-card span {
+      font-size: 12px;
+      color: var(--text-secondary);
+      text-transform: capitalize;
+    }
+
+    .copy-btn {
+      background: var(--bg-tertiary);
+      padding: 8px 16px;
+      font-size: 14px;
+      width: auto;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .copy-btn:hover {
+      background: var(--bg-primary);
+    }
+
+    .api-table {
+      width: 100%;
+      border-collapse: collapse;
+    }
+
+    .api-table th, .api-table td {
+      text-align: left;
+      padding: 12px;
+      border-bottom: 1px solid var(--bg-tertiary);
+    }
+
+    .api-table th {
+      color: var(--blue);
+    }
+
+    .api-table code {
+      background: var(--bg-tertiary);
+      padding: 2px 8px;
+      border-radius: 4px;
+      font-size: 13px;
+    }
+
+    .badge {
+      display: inline-block;
+      background: var(--accent);
+      color: white;
+      padding: 2px 8px;
+      border-radius: 10px;
+      font-size: 11px;
+      font-weight: 600;
+    }
+
+    footer {
+      text-align: center;
+      padding: 40px 20px;
+      color: var(--text-secondary);
+      font-size: 14px;
+    }
+
+    footer a {
+      color: var(--blue);
+      text-decoration: none;
+    }
+
+    @media (max-width: 600px) {
+      h1 {
+        font-size: 1.8rem;
+      }
+
+      .container {
+        padding: 20px 15px;
+      }
+
+      .card {
+        padding: 20px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header>
+      <h1>Email Countdown Timer Generator</h1>
+      <p class="subtitle">Generate animated GIF countdown timers for email marketing campaigns</p>
+      <a href="https://github.com/narthanaj/Email-Countdown-Timer-Generator" class="github-link" target="_blank">
+        <svg height="20" width="20" viewBox="0 0 16 16" fill="currentColor">
+          <path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0016 8c0-4.42-3.58-8-8-8z"/>
+        </svg>
+        View on GitHub
+      </a>
+    </header>
+
+    <!-- Live Demo -->
+    <div class="card demo-section">
+      <h3 style="margin-bottom: 20px; color: var(--text-secondary);">Live Demo</h3>
+      <img id="demo-timer" src="" alt="Countdown Timer Demo">
+    </div>
+
+    <!-- Generator -->
+    <div class="card">
+      <h2 class="card-title">
+        <span>⚡</span> Generate Your Timer
+      </h2>
+
+      <div class="form-grid">
+        <div class="form-group">
+          <label for="datetime">Target Date & Time</label>
+          <input type="datetime-local" id="datetime">
+        </div>
+        <div class="form-group">
+          <label for="timezone">Timezone</label>
+          <select id="timezone">
+            {{TIMEZONES}}
+          </select>
+        </div>
+      </div>
+
+      <div class="form-group">
+        <label>Theme</label>
+        <div class="theme-grid" id="theme-grid">
+          {{THEMES}}
+        </div>
+      </div>
+
+      <button onclick="generateTimer()">Generate Timer</button>
+
+      <div class="result-section" id="result-section">
+        <h3 style="margin-bottom: 15px;">Your Timer</h3>
+
+        <div class="preview-container">
+          <img id="result-preview" src="" alt="Generated Timer">
+        </div>
+
+        <div class="form-group">
+          <label>Timer URL</label>
+          <div class="result-url">
+            <a id="result-url" href="" target="_blank"></a>
+          </div>
+          <button class="copy-btn" onclick="copyUrl()">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect>
+              <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path>
+            </svg>
+            Copy URL
+          </button>
+        </div>
+
+        <div class="form-group">
+          <label>HTML Code</label>
+          <div class="code-block" id="html-code"></div>
+          <button class="copy-btn" onclick="copyHtml()">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect>
+              <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path>
+            </svg>
+            Copy HTML
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <!-- API Documentation -->
+    <div class="card">
+      <h2 class="card-title">
+        <span>📚</span> API Reference
+      </h2>
+
+      <table class="api-table">
+        <tr>
+          <th>Endpoint</th>
+          <th>Description</th>
+        </tr>
+        <tr>
+          <td><code>GET /timer/:datetime/:theme/:timezone</code></td>
+          <td>Generate animated GIF timer</td>
+        </tr>
+        <tr>
+          <td><code>GET /preview/:datetime/:theme/:timezone</code></td>
+          <td>Generate static PNG preview</td>
+        </tr>
+        <tr>
+          <td><code>GET /health</code></td>
+          <td>Health check endpoint</td>
+        </tr>
+        <tr>
+          <td><code>GET /health/status</code></td>
+          <td>Detailed status with metrics</td>
+        </tr>
+      </table>
+
+      <h3 style="margin: 25px 0 15px; color: var(--text-secondary);">Parameters</h3>
+      <table class="api-table">
+        <tr>
+          <th>Parameter</th>
+          <th>Description</th>
+          <th>Example</th>
+        </tr>
+        <tr>
+          <td><code>datetime</code></td>
+          <td>Target date/time (URL encoded)</td>
+          <td><code>2026-02-07%2011:00:00</code></td>
+        </tr>
+        <tr>
+          <td><code>theme</code></td>
+          <td>Color theme <span class="badge">optional</span></td>
+          <td><code>dark</code>, <code>light</code>, <code>red</code>, etc.</td>
+        </tr>
+        <tr>
+          <td><code>timezone</code></td>
+          <td>IANA timezone <span class="badge">optional</span></td>
+          <td><code>UTC</code>, <code>America/New_York</code></td>
+        </tr>
+      </table>
+    </div>
+
+    <!-- How It Works -->
+    <div class="card">
+      <h2 class="card-title">
+        <span>🔧</span> How It Works
+      </h2>
+      <ol style="padding-left: 20px; color: var(--text-secondary);">
+        <li style="margin-bottom: 10px;">Embed the image URL in your email HTML</li>
+        <li style="margin-bottom: 10px;">When the email is opened, the server receives a request</li>
+        <li style="margin-bottom: 10px;">Server calculates: <code>TARGET - NOW = remaining time</code></li>
+        <li style="margin-bottom: 10px;">Server generates a 90-frame animated GIF (90 seconds)</li>
+        <li style="margin-bottom: 10px;">GIF loops forever, appearing "live" to the viewer</li>
+        <li>Each email open = new request = fresh, accurate countdown</li>
+      </ol>
+    </div>
+  </div>
+
+  <footer>
+    <p>
+      Built with ❤️ by <a href="https://github.com/narthanaj" target="_blank">narthanaj</a>
+      <br>
+      <a href="https://github.com/narthanaj/Email-Countdown-Timer-Generator" target="_blank">GitHub</a> •
+      <a href="https://github.com/narthanaj/Email-Countdown-Timer-Generator/issues" target="_blank">Report Issue</a>
+    </p>
+  </footer>
+
+  <script>
+    // Set default datetime (7 days from now)
+    const defaultDate = new Date(Date.now() + 7 * 24 * 60 * 60 * 1000);
+    document.getElementById('datetime').value = defaultDate.toISOString().slice(0, 16);
+
+    // Set demo timer
+    const demoDate = encodeURIComponent(defaultDate.toISOString().slice(0, 19).replace('T', ' '));
+    document.getElementById('demo-timer').src = `/timer/${demoDate}/dark/UTC`;
+
+    // Theme selection
+    let selectedTheme = 'dark';
+    document.querySelectorAll('.theme-card').forEach(card => {
+      card.addEventListener('click', () => {
+        document.querySelectorAll('.theme-card').forEach(c => c.classList.remove('selected'));
+        card.classList.add('selected');
+        selectedTheme = card.dataset.theme;
+      });
+    });
+
+    // Generate timer
+    function generateTimer() {
+      const datetime = document.getElementById('datetime').value;
+      const timezone = document.getElementById('timezone').value;
+
+      if (!datetime) {
+        alert('Please select a date and time');
+        return;
+      }
+
+      const formatted = datetime.replace('T', ' ') + ':00';
+      const encoded = encodeURIComponent(formatted);
+
+      const baseUrl = window.location.origin;
+      const timerUrl = `${baseUrl}/timer/${encoded}/${selectedTheme}/${timezone}`;
+
+      document.getElementById('result-section').classList.add('active');
+      document.getElementById('result-url').href = timerUrl;
+      document.getElementById('result-url').textContent = timerUrl;
+      document.getElementById('result-preview').src = timerUrl;
+
+      const htmlCode = `<img src="${timerUrl}" alt="Countdown Timer" style="max-width: 480px; width: 100%;">`;
+      document.getElementById('html-code').textContent = htmlCode;
+
+      // Scroll to result
+      document.getElementById('result-section').scrollIntoView({ behavior: 'smooth' });
+    }
+
+    // Copy functions
+    function copyUrl() {
+      const url = document.getElementById('result-url').textContent;
+      navigator.clipboard.writeText(url).then(() => {
+        alert('URL copied to clipboard!');
+      });
+    }
+
+    function copyHtml() {
+      const html = document.getElementById('html-code').textContent;
+      navigator.clipboard.writeText(html).then(() => {
+        alert('HTML copied to clipboard!');
+      });
+    }
+
+    // Select default theme
+    document.querySelector('.theme-card[data-theme="dark"]')?.classList.add('selected');
+  </script>
+</body>
+</html>

@@ -1,0 +1,49 @@
+{
+  "name": "email-countdown-timer",
+  "version": "1.0.0",
+  "description": "Server-generated animated GIF countdown timers for email marketing campaigns",
+  "main": "src/index.js",
+  "scripts": {
+    "start": "node src/index.js",
+    "dev": "NODE_ENV=development node --watch src/index.js",
+    "test": "node --test",
+    "lint": "eslint src/",
+    "clean": "rm -rf node_modules package-lock.json"
+  },
+  "keywords": [
+    "countdown",
+    "timer",
+    "email",
+    "marketing",
+    "gif",
+    "animated",
+    "newsletter",
+    "mailerlite",
+    "mailchimp",
+    "email-marketing",
+    "email-countdown",
+    "countdown-timer"
+  ],
+  "author": "narthanaj",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/narthanaj/Email-Countdown-Timer-Generator.git"
+  },
+  "bugs": {
+    "url": "https://github.com/narthanaj/Email-Countdown-Timer-Generator/issues"
+  },
+  "homepage": "https://github.com/narthanaj/Email-Countdown-Timer-Generator#readme",
+  "engines": {
+    "node": ">=18.0.0"
+  },
+  "dependencies": {
+    "@napi-rs/canvas": "^0.1.53",
+    "express": "^4.18.2",
+    "gif-encoder-2": "^1.0.5",
+    "moment-timezone": "^0.5.45"
+  },
+  "devDependencies": {
+    "eslint": "^8.57.0"
+  }
+}
